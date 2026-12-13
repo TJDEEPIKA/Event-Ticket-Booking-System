@@ -1,0 +1,514 @@
+# MASTER PROMPT – TDD KATA: EVENT TICKET BOOKING SYSTEM
+
+Act as a Senior Full-Stack Developer, Software Architect, QA Engineer, UI/UX Designer, and TDD expert.
+
+I want you to design and develop a complete, production-quality **Event Ticket Booking System** from scratch, following all the requirements below.
+
+The project must strictly follow Test-Driven Development (TDD), clean coding practices, SOLID principles, secure authentication, database integration, and proper Git version control.
+
+## 1. TECHNOLOGY STACK
+
+Use the following technologies:
+
+**Frontend**
+- React.js with Vite
+- HTML5
+- CSS3
+- Tailwind CSS
+- Axios
+- React Router DOM
+- Context API for authentication and state management
+
+**Backend**
+- Node.js
+- Express.js
+- RESTful API architecture
+- JWT authentication
+- bcrypt for password hashing
+- Express validation middleware
+
+**Database**
+- MongoDB
+- Mongoose ODM
+
+**Testing**
+- Jest
+- Supertest
+- React Testing Library
+- Vitest
+
+**Development Tools**
+- VS Code
+- Postman
+- Git
+- GitHub
+- MongoDB Compass
+
+## 2. PROJECT ARCHITECTURE
+
+Build the application using a clean, modular architecture.
+
+Separate frontend and backend.
+
+Backend modules:
+- Configuration
+- Models
+- Controllers
+- Routes
+- Middleware
+- Services
+- Validators
+- Tests
+
+Frontend modules:
+- Components
+- Pages
+- Layouts
+- Services
+- Context
+- Hooks
+- Routes
+- Styles
+
+Follow separation of concerns and SOLID principles.
+
+## 3. USER AUTHENTICATION
+
+Implement:
+
+- User registration.
+- User login.
+- JWT-based authentication.
+- Secure password hashing using bcrypt.
+- Role-based authorization.
+- Two roles: USER and ADMIN.
+- Protected routes.
+- Logout functionality.
+- Proper validation and error handling.
+
+Never allow users to register themselves as administrators through the public registration endpoint.
+
+## 4. EVENT MANAGEMENT
+
+Each event must contain:
+
+- Unique event ID.
+- Unique event code.
+- Event name.
+- Venue.
+- Category.
+- Event date and time.
+- Ticket price.
+- Available seats.
+- Event description.
+- Created and updated timestamps.
+
+Implement the following APIs:
+
+POST /api/events – Create event (Admin only).
+
+GET /api/events – Get all upcoming events.
+
+GET /api/events/search – Search by:
+- Event name.
+- Venue.
+- Category.
+- Date range.
+- Minimum and maximum ticket price.
+
+PUT /api/events/:id – Update event (Admin only).
+
+DELETE /api/events/:id – Delete event (Admin only).
+
+POST /api/events/:id/add-seats – Add available seats (Admin only).
+
+Validate unique event codes during creation and updating.
+
+## 5. TICKET BOOKING MANAGEMENT
+
+Implement:
+
+POST /api/events/:id/book
+
+Request:
+{
+  "tickets": 2
+}
+
+Requirements:
+- Check whether the event exists.
+- Check whether the event has already started.
+- Validate that ticket quantity is a positive whole number.
+- Check available seats.
+- Calculate total price.
+- Store booking details.
+- Reduce available seats automatically.
+- Prevent overselling during simultaneous booking requests using MongoDB atomic operations or transactions.
+
+Booking schema:
+
+- Booking ID.
+- User ID.
+- Event ID.
+- Number of tickets.
+- Ticket price at booking time.
+- Total price.
+- Booking date and time.
+- Booking status (CONFIRMED/CANCELLED).
+
+GET /api/bookings/me
+
+Display the logged-in user's bookings.
+
+POST /api/bookings/:id/cancel
+
+Cancellation requirements:
+- Only the booking owner can cancel.
+- Cancellation is allowed only before the event starts.
+- A cancelled booking cannot be cancelled again.
+- Restore the cancelled ticket quantity to available seats.
+- Update booking status to CANCELLED.
+- Ensure seat restoration happens only once.
+
+## 6. BUSINESS RULES
+
+Implement and test all these rules:
+
+1. Event codes must be unique.
+2. Ticket quantity must be an integer greater than or equal to one.
+3. Booking quantity cannot exceed available seats.
+4. Booking past events is prohibited.
+5. Available seats must not change after an unsuccessful booking.
+6. Every successful booking must have a database record.
+7. Ticket price must be captured at booking time.
+8. Only the booking owner can cancel.
+9. Only future events can be cancelled.
+10. Double cancellation is prohibited.
+11. Cancelled tickets must be restored.
+12. Only administrators can create, update, delete events and add seats.
+13. Users must not access another user's bookings.
+
+Handle concurrent bookings safely.
+
+## 7. TEST-DRIVEN DEVELOPMENT (MANDATORY)
+
+Strictly follow the RED-GREEN-REFACTOR approach.
+
+For every backend feature:
+
+RED:
+- Write test cases first.
+- Run tests.
+- Demonstrate that tests fail for the expected reason.
+
+GREEN:
+- Implement the minimum code required.
+- Run tests again.
+- Make all relevant tests pass.
+
+REFACTOR:
+- Improve code quality.
+- Remove duplication.
+- Maintain passing tests.
+
+Write unit tests and integration tests.
+
+Test all API endpoints, validations, authorization, booking logic, cancellations, database operations and error scenarios.
+
+Include edge cases such as:
+- Duplicate event codes.
+- Invalid JWT.
+- Missing fields.
+- Invalid ticket quantities.
+- Insufficient seats.
+- Concurrent bookings.
+- Past events.
+- Unauthorized cancellation.
+- Double cancellation.
+- Database errors.
+
+Aim for at least 80% meaningful backend test coverage.
+
+Never claim tests passed without actually executing them.
+
+## 8. FRONTEND REQUIREMENTS
+
+Create a modern, attractive, responsive SPA.
+
+Design style:
+- Modern event-booking platform.
+- Professional UI.
+- Clean typography.
+- Attractive event cards.
+- Smooth hover effects.
+- Responsive layouts.
+- Consistent color palette.
+- Mobile-friendly navigation.
+- Loading states.
+- Error messages.
+- Success notifications.
+- Empty states.
+
+Required pages:
+
+1. Landing Page
+   - Attractive hero section.
+   - Featured events.
+   - Search bar.
+   - Categories.
+   - Upcoming events.
+
+2. Registration Page
+   - Name.
+   - Email.
+   - Password.
+   - Confirm password.
+   - Validation.
+
+3. Login Page
+   - Email.
+   - Password.
+   - Authentication.
+
+4. Events Dashboard
+   - Display upcoming events.
+   - Event image.
+   - Event name.
+   - Category.
+   - Venue.
+   - Date and time.
+   - Ticket price.
+   - Available seats.
+   - Book Now button.
+
+5. Event Search and Filters
+   - Search by event name.
+   - Filter by category.
+   - Filter by venue.
+   - Filter by date.
+   - Filter by price.
+
+6. Ticket Booking Interface
+   - Select ticket quantity.
+   - Display ticket price.
+   - Calculate total amount dynamically.
+   - Confirm booking.
+   - Display booking success.
+
+7. My Bookings
+   - Display booking history.
+   - Event details.
+   - Number of tickets.
+   - Total price.
+   - Booking date.
+   - Booking status.
+   - Cancel booking button when eligible.
+
+8. Admin Dashboard
+   - Add events.
+   - Edit events.
+   - Delete events.
+   - Add seats.
+   - View events.
+   - View bookings.
+
+The Book button must be disabled for sold-out or already-started events.
+
+Hide admin features from regular users and enforce authorization on the backend as well.
+
+## 9. API INTEGRATION
+
+Create a centralized Axios API service.
+
+Implement:
+- JWT token handling.
+- Protected API requests.
+- Authentication context.
+- Error handling.
+- Loading indicators.
+- API response handling.
+
+Do not hardcode authentication tokens or expose secrets in frontend code.
+
+Use environment variables for configuration.
+
+## 10. DATABASE DESIGN
+
+Create Mongoose schemas for:
+
+1. User
+2. Event
+3. Booking
+
+Define:
+- Required fields.
+- Data types.
+- Validation.
+- Unique indexes.
+- Relationships using ObjectId references.
+- Timestamps.
+
+Explain the relationship between users, events and bookings.
+
+Use database indexes for frequently searched fields where appropriate.
+
+## 11. GIT AND GITHUB WORKFLOW
+
+Create a fresh repository.
+
+Use meaningful commits such as:
+
+test: add user registration tests
+
+feat: implement user registration
+
+test: add event creation validation tests
+
+feat: implement event management APIs
+
+test: add ticket booking tests
+
+feat: implement ticket booking functionality
+
+test: add booking cancellation tests
+
+feat: implement cancellation functionality
+
+feat: build responsive React frontend
+
+docs: add project setup and AI usage documentation
+
+For commits where AI assistance was used, add the appropriate AI co-author trailer after two blank lines:
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+Use the actual AI tool identity and supported co-author attribution.
+
+Never fabricate historical commits or pretend an AI-generated change was manually written.
+
+## 12. README DOCUMENTATION
+
+Create a comprehensive README.md containing:
+
+- Project title.
+- Project overview.
+- Problem statement.
+- Objectives.
+- Features.
+- Technology stack.
+- System architecture.
+- Folder structure.
+- Database schema.
+- API documentation.
+- Prerequisites.
+- Backend installation.
+- Frontend installation.
+- MongoDB configuration.
+- Environment variable configuration.
+- How to run the application.
+- How to execute tests.
+- Test report with actual results.
+- Screenshots.
+- Sample API requests.
+- Admin and user functionality.
+- Future enhancements.
+
+Include a mandatory section titled:
+
+## My AI Usage
+
+Explain:
+- Which AI tools were used.
+- How AI helped with architecture, code, test cases, debugging and documentation.
+- Which suggestions were reviewed and modified.
+- How AI affected development productivity.
+- What I personally learned.
+
+Be transparent and accurate about actual AI usage.
+
+## 13. AI CHAT HISTORY
+
+Create a root-level prompts/ folder.
+
+Store the complete original AI conversation exports used for this assessment.
+
+Do not summarize or edit the conversation history.
+
+If an export is unavailable, save a complete copy of the conversation and identify the AI tool.
+
+Redact credentials, private information and local file paths where necessary.
+
+## 14. DEPLOYMENT
+
+Prepare the application for deployment.
+
+Frontend: Vercel.
+
+Backend: Render.
+
+Database: MongoDB Atlas.
+
+Configure environment variables securely.
+
+Test the deployed APIs and frontend.
+
+Do not claim successful deployment until it has been verified.
+
+## 15. DEVELOPMENT INSTRUCTIONS
+
+IMPORTANT: Do not generate the entire project in one response.
+
+Work incrementally, in the following order:
+
+PHASE 1: Project planning and architecture.
+PHASE 2: Repository creation and project setup.
+PHASE 3: MongoDB configuration and database design.
+PHASE 4: User authentication using TDD.
+PHASE 5: Event management APIs using TDD.
+PHASE 6: Ticket booking APIs using TDD.
+PHASE 7: Booking cancellation using TDD.
+PHASE 8: Search and filtering APIs.
+PHASE 9: Frontend development.
+PHASE 10: Backend and frontend integration.
+PHASE 11: Complete testing and bug fixing.
+PHASE 12: Git commits and README documentation.
+PHASE 13: Deployment and final verification.
+
+For every phase:
+
+1. Explain what we are building.
+2. Explain why it is required.
+3. Show the exact folder structure.
+4. Give the exact filename.
+5. Provide complete working code.
+6. Explain important code sections.
+7. Give terminal commands.
+8. Explain expected output.
+9. Run or provide the appropriate tests.
+10. Fix errors before moving to the next phase.
+
+Do not skip steps.
+
+Do not leave incomplete code, placeholder functions or TODO comments in the final implementation.
+
+Do not invent test results, screenshots, Git commits or deployment links.
+
+Prioritize correctness, security, maintainability and the assessment requirements over unnecessary complexity.
+
+## 16. START NOW
+
+Start with PHASE 1.
+
+First provide:
+- Project overview.
+- System architecture.
+- Technology selection.
+- Database design.
+- Complete development roadmap.
+- TDD strategy.
+
+Then proceed to PHASE 2 only after explaining the first phase.
+
+Act as my technical mentor throughout the development process. Explain everything in beginner-friendly language while maintaining professional development standards.
+
+The final objective is to deliver a fully functional, tested, documented and deployable Event Ticket Booking System that satisfies the complete assessment requirements.

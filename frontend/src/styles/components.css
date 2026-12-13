@@ -1,0 +1,7 @@
+.hero-search{width:min(100%,470px);height:49px;border:1px solid #ffffff48;border-radius:7px;background:#ffffff12;display:flex;align-items:center;padding:5px 6px 5px 13px;margin:0 0 19px;backdrop-filter:blur(8px)}
+.hero-search>span{font-size:22px;color:#c7d16d;margin-right:9px}
+.hero-search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:11px}
+.hero-search input::placeholder{color:#c4cbc6}
+.hero-search button{width:36px;height:36px;border:0;border-radius:5px;background:#d5f267;color:#25301b;font-size:17px}
+.hero-copy>.button{margin-bottom:24px}
+@media(max-width:640px){.hero-search{width:100%;height:46px}.hero-search input{font-size:10px}.hero-copy>.button{margin-bottom:20px}}

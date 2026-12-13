@@ -236,7 +236,7 @@ This section describes actual AI assistance in this workspace. A first-person ac
 ## Future enhancements
 
 - Add payment processing and refund workflows.
-- Add email confirmations and reminders.
+- Add reminders.
 - Add pagination and richer event recommendations.
 - Add audit logs and automated backups for production operations.
 - Add browser-level end-to-end testing and accessibility review.
